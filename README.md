@@ -53,10 +53,10 @@ He's still in there. Still rebuilding. Still not fully connected.
 ### 🎒 INVENTORY
 
 <p>
-<img src="https://skillicons.dev/icons?i=python,c,rust,html,css,js,linux,nixos,neovim,tmux,jupyter,anaconda,postgres,mongodb,git,arch" alt="skills" />
+<img src="https://skillicons.dev/icons?i=python,c,rust,html,css,js,linux,nixos,neovim,tmux,jupyter,anaconda,postgres,mongodb,git,arch,docker" alt="skills" />
 </p>
 
-🐍 `python` ⚙️ `c` 🦀 `rust` 🗃️ `sql` 🌐 `html` 🎨 `css` ⚡ `javascript` 🐧 `linux` ❄️ `nixos` 📝 `neovim` 🐟 `fish` 🖥️ `tmux` 📓 `jupyter` 📦 `conda` 🐘 `postgresql` 🍃 `mongodb` 🌿 `git` 🏔️ `arch/omarchy`
+🐍 `python` ⚙️ `c` 🦀 `rust` 🗃️ `sql` 🌐 `html` 🎨 `css` ⚡ `javascript` 🐧 `linux` ❄️ `nixos` 📝 `neovim` 🐟 `fish` 🖥️ `tmux` 📓 `jupyter` 📦 `conda` 🐘 `postgresql` 🍃 `mongodb` 🌿 `git` 🏔️ `arch/omarchy` 🐳 `docker`
 
 ```
 🐍 python       → the everyday key, opens most doors
@@ -64,6 +64,7 @@ He's still in there. Still rebuilding. Still not fully connected.
 🦀 rust         → the one still being forged, sharp when it's done
 🗃️ sql          → how you talk to things that remember
 🐘 postgres     → where the memories live
+🐳 docker       → boxes inside the box, ships the wired in containers
 🍃 mongodb      → the memories with no fixed shape
 🌐 html/css/js  → the surface, what The Wired shows to outsiders
 📓 jupyter      → the notebook where the experiments happen
