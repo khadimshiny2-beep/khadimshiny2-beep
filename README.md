@@ -29,9 +29,9 @@ He's still in there. Still rebuilding. Still not fully connected.
 | Also known as | `khadimshiny2-beep`/hopemaxxer221 |
 | Base of Operations | Dakar, Senegal |
 | Current Form | 1st year Data & AI student |
-| Powers | Debugging by staring at the wall in silence, writing .sh scripts for everything, larping Linux |
+| Powers | Debugging by staring at the wall in silence, skillmaxxing, learnmaxxing, writing .sh scripts for everything, larping Linux |
 | Weaknesses | Off-by-one errors, math related to CS, 3 AM deep into rabbit holes |
-| Sidekick | A NixOS config that's never quite "done" (and will never be) |
+| Sidekicks | A NixOS config that's never quite "done" & "Speed Demon" CachyOS |
 | Catchphrase | "just one more rice before I sleep" |
 | Signal | Serial Experiments Lain, quietly, in the background |
 
@@ -64,14 +64,14 @@ He's still in there. Still rebuilding. Still not fully connected.
 🦀 rust         → the one still being forged, sharp when it's done
 🗃️ sql          → how you talk to things that remember
 🐘 postgres     → where the memories live
-🐳 docker       → boxes inside the box, ships the wired in containers
+🐳 docker       → boxes inside the box, ships the experiments in containers
 🍃 mongodb      → the memories with no fixed shape
 🌐 html/css/js  → the surface, what The Wired shows to outsiders
 📓 jupyter      → the notebook where the experiments happen
 📦 conda        → keeping the experiments from contaminating each other
 🐧 linux        → not a tool, a whole way of living
 ❄️ nixos        → the lair itself, rebuilt from a single config file
-🅰️ arch/omarchy → the second room, Hyprland glowing in the dark
+🅰️ arch/cachyos → the second room, KDE glowing in the dark
 🌿 git          → the time machine, undoes mistakes (most of them)
 📝 bash scripting  → how to give orders without touching a mouse
 ```
@@ -95,11 +95,11 @@ He's still in there. Still rebuilding. Still not fully connected.
 ### 📡 MISSION LOG
 
 ```
-[ACTIVE]       99 python projects — one small thing at a time
-[ACTIVE]       cool-python-stuff — random small scripts and experiments, kept just because they're fun
+[INACTIVE]       99 python projects — one small thing at a time
+[INACTIVE]       cool-python-stuff — random small scripts and experiments, kept just because they're fun
 [SOON]         cybersecurity detour — kali, parrotOS, tryhackme, htb
 [LONG-TERM]    portfolio site — live, but never finished
-[LONG-TERM]    finding a way out — grad school, somewhere else
+[LONG-TERM]    finding a way out — grad school, finding a j*b 
 [LONG-TERM]    nix config — still building the lair
 ```
 
