@@ -1,5 +1,29 @@
 <div align="center">
 
+<style>
+  @keyframes wired-pulse {
+    0%, 100% { opacity: 1; filter: drop-shadow(0 0 5px #7c6fae); }
+    50% { opacity: 0.9; filter: drop-shadow(0 0 16px #b9a6ff); }
+  }
+  @keyframes wired-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  @keyframes wired-flicker {
+    0%, 100% { opacity: 0.17; }
+    8%, 16% { opacity: 0.45; }
+    12% { opacity: 0.1; }
+  }
+  @keyframes cursor-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+  .signal-img { animation: wired-pulse 4s ease-in-out infinite; }
+  .metrics-img { animation: wired-float 5s ease-in-out infinite; }
+  .type-line { animation: wired-flicker 3s ease-in-out infinite; }
+  .cursor { display: inline-block; animation: cursor-blink 1s steps(1) infinite; color: #b9a6ff; font-family: "Fira Code", monospace; }
+</style>
+
 <img src="./banner.svg" alt="khadim" width="100%" />
 
 <br/>
@@ -82,11 +106,11 @@ He's still in there. Still rebuilding. Still not fully connected.
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&duration=3500&pause=1200&color=B9A6FF&center=true&vCenter=true&width=560&height=30&lines=%3E+connecting+to+the+wired...;%3E+signal+acquired.;%3E+just+one+more+commit+before+I+sleep." alt="connecting to the wired" />
+<img class="type-line" src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&duration=3500&pause=1200&color=B9A6FF&center=true&vCenter=true&width=560&height=30&lines=%3E+connecting+to+the+wired...;%3E+signal+acquired.;%3E+just+one+more+commit+before+I+sleep." alt="connecting to the wired" /><span class="cursor">█</span>
 
 <br/><br/>
 
-<img src="./github-metrics.svg" alt="wired metrics" width="100%" />
+<img class="metrics-img signal-img" src="./github-metrics.svg" alt="wired metrics" width="100%" />
 
 </div>
 

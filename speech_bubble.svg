@@ -15,7 +15,9 @@
   </defs>
 
   <rect x="10" y="10" width="238.9" height="126" rx="2"
-        fill="#12101c" stroke="#8f7fdb" stroke-width="1.5"/>
+        fill="#12101c" stroke="#8f7fdb" stroke-width="1.5">
+    <animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="5s" repeatCount="indefinite"/>
+  </rect>
 
   <text x="38" y="62" font-family="Consolas, Menlo, 'Courier New', monospace"
         font-size="22" fill="#cabfff" clip-path="url(#clip1)">present day,</text>
