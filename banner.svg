@@ -16,7 +16,7 @@
   <rect x="0" y="0" width="813" height="318" fill="none" stroke="#2a2440" stroke-width="1">
     <animate attributeName="stroke" values="#2a2440;#a08cff;#2a2440" dur="5s" repeatCount="indefinite"/>
   </rect>
-  <rect x="0" y="0" width="813" height="2" fill="#b9a6ff" opacity="0.35">
-    <animate attributeName="y" values="-2;318" dur="4s" repeatCount="indefinite"/>
+  <rect x="0" y="0" width="813" height="1" fill="#b9a6ff" opacity="0.2">
+    <animate attributeName="y" values="-4;322" dur="6s" repeatCount="indefinite"/>
   </rect>
 </svg>
