@@ -4,6 +4,12 @@
 
 <br/>
 
+<p>
+<img src="https://komarev.com/ghpvc/?username=khadimshiny2-beep&color=b9a6ff&style=for-the-badge&label=SIGNAL+INTERCEPTS&labelColor=12101c" alt="signal intercepts" />
+</p>
+
+<br/>
+
 <img src="./speech_bubble.svg" alt="present day, present time." />
 
 ### _no matter where you go, everyone's connected._
@@ -87,6 +93,10 @@ He's still in there. Still rebuilding. Still not fully connected.
 <br/><br/>
 
 <img src="./github-metrics.svg" alt="wired metrics" width="100%" />
+
+<br/><br/>
+
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=khadimshiny2-beep&theme=github-dark&area=true&hide_border=true" alt="wired activity" />
 
 </div>
 
