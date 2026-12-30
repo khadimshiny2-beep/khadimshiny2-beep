@@ -96,7 +96,7 @@ He's still in there. Still rebuilding. Still not fully connected.
 
 <br/><br/>
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=khadimshiny2-beep&theme=github-dark&area=true&hide_border=true" alt="wired activity" />
+<img src="./contribution-graph.svg" alt="wired activity" width="100%" />
 
 </div>
 

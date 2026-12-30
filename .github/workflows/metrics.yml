@@ -2,11 +2,14 @@ name: Wired Metrics
 
 on:
   schedule:
-    - cron: "0 * * * *"   # every hour
+    # Off-peak minutes: GitHub drops many jobs scheduled at :00 on the free tier.
+    - cron: "11 * * * *"
+    - cron: "41 * * * *"
   workflow_dispatch:          # run it by hand from the Actions tab
   push:
     paths-ignore:
-      - "github-metrics.svg"  # avoid loop from the bot commit
+      - "github-metrics.svg"      # avoid loop from the bot commit
+      - "contribution-graph.svg"
 
 permissions:
   contents: write
@@ -26,6 +29,6 @@ jobs:
         run: |
           git config user.name  "wired-bot"
           git config user.email "wired-bot@users.noreply.github.com"
-          git add github-metrics.svg
+          git add github-metrics.svg contribution-graph.svg
           git diff --cached --quiet || git commit -m "chore: refresh wired metrics"
           git push

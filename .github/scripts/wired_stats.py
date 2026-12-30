@@ -18,6 +18,7 @@ from html import escape
 
 LOGIN = os.environ.get("WIRED_USER", "khadimshiny2-beep")
 OUT = os.environ.get("WIRED_OUT", "github-metrics.svg")
+ACTIVITY_OUT = os.environ.get("WIRED_ACTIVITY_OUT", "contribution-graph.svg")
 TOKEN = os.environ.get("METRICS_TOKEN") or os.environ.get("GITHUB_TOKEN")
 
 # Notebook "bytes" are mostly cell output, not code, so they skew the chart.
@@ -169,7 +170,8 @@ def collect():
         "langs": [(n, b * 100 / total) for n, b in top],
         "weeks": [[d["contributionCount"] for d in w["contributionDays"]]
                   for w in cal["weeks"]],
-        "updated": now.strftime("%Y-%m-%d %H:%M UTC"),
+        # Hour granularity: a second run in the same hour produces no commit.
+        "updated": now.strftime("%Y-%m-%d %H:00 UTC"),
     }
 
 
@@ -255,19 +257,73 @@ def render(s):
     for wi, week in enumerate(s["weeks"]):
         for di, c in enumerate(week):
             lvl = 0 if c == 0 else min(4, 1 + int(3 * (c - 1) / max(peak - 1, 1) + 0.5)) if peak > 1 else 1
-            add(f'<rect x="{32 + wi*15}" y="{hy + di*15}" width="12" height="12" rx="3" fill="{HEAT[lvl]}"/>')
+            anim = ""
+            if lvl >= 3:
+                anim = (f'<animate attributeName="opacity" values="1;0.35;1" dur="3s" '
+                        f'begin="{((wi + di) % 6) * 0.35:.2f}s" repeatCount="indefinite"/>')
+            add(f'<rect x="{32 + wi*15}" y="{hy + di*15}" width="12" height="12" rx="3" fill="{HEAT[lvl]}">{anim}</rect>')
 
     H = hy + 7 * 15 + 30
     add(text(W - 32, H - 12, f"synced {s['updated']}", 9, MUTED, "end"))
+    add(f'<rect x="0.5" y="0" width="{W-1}" height="1" fill="{LAV}" opacity="0.25">'
+        f'<animate attributeName="y" values="-4;{H+4}" dur="7s" repeatCount="indefinite"/></rect>')
 
     head = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="GitHub stats">',
-        f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="10" fill="{BG}" stroke="{BORDER}"/>',
-        text(32, 40, "WIRED STATUS", 14, LAV, weight="bold"),
+        f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="10" fill="{BG}" stroke="{BORDER}">'
+        f'<animate attributeName="stroke" values="{BORDER};{LAV2};{BORDER}" dur="5s" repeatCount="indefinite"/></rect>',
+        f'<text x="32" y="40" font-family="{FONT}" font-size="14" fill="{LAV}" text-anchor="start" font-weight="bold">WIRED STATUS'
+        '<animate attributeName="opacity" values="1;0.55;1" dur="4s" repeatCount="indefinite"/></text>',
         text(172, 40, "// layer 07", 12, MUTED),
         f'<rect x="268" y="29" width="8" height="14" fill="{LAV2}"><animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/></rect>',
     ]
     return "\n".join(head + o + ["</svg>"])
+
+
+def render_activity(s):
+    W, H = 860, 225
+    x0, x1 = 32, W - 32
+    top, bottom = 74, 182
+    days = [c for w in s["weeks"] for c in w]
+    n = len(days)
+    peak = max(days, default=0) or 1
+    step = (x1 - x0) / max(n - 1, 1)
+    pts = [(round(x0 + i * step, 1),
+            round(bottom - (c / peak) * (bottom - top), 1))
+           for i, c in enumerate(days)]
+    line_pts = " ".join(f"{x},{y}" for x, y in pts)
+    area_pts = f"{x0},{bottom} {line_pts} {round(x0 + max(n - 1, 0) * step, 1)},{bottom}"
+    lx, ly = pts[-1] if pts else (x1, bottom)
+    o = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Contribution graph">',
+        '<defs>',
+        '<linearGradient id="wiredArea" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="0%" stop-color="#a08cff" stop-opacity="0.45"/>'
+        '<stop offset="100%" stop-color="#a08cff" stop-opacity="0"/></linearGradient>',
+        '<filter id="wiredGlow" x="-50%" y="-50%" width="200%" height="200%">'
+        '<feGaussianBlur stdDeviation="3" result="b"/><feMerge>'
+        '<feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>',
+        '</defs>',
+        f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="10" fill="{BG}" stroke="{BORDER}">'
+        f'<animate attributeName="stroke" values="{BORDER};{LAV2};{BORDER}" dur="5s" repeatCount="indefinite"/></rect>',
+        f'<text x="32" y="40" font-family="{FONT}" font-size="14" fill="{LAV}" text-anchor="start" font-weight="bold">CONTRIBUTION GRAPH'
+        '<animate attributeName="opacity" values="1;0.55;1" dur="4s" repeatCount="indefinite"/></text>',
+        text(200, 40, "// last 12 months", 12, MUTED),
+        f'<rect x="326" y="29" width="8" height="14" fill="{LAV2}">'
+        '<animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/></rect>',
+        f'<line x1="{x0}" y1="{bottom}" x2="{x1}" y2="{bottom}" stroke="{BORDER}"/>',
+        f'<polygon points="{area_pts}" fill="url(#wiredArea)"/>',
+        f'<polyline points="{line_pts}" fill="none" stroke="{LAV}" stroke-width="1.5" stroke-linejoin="round" filter="url(#wiredGlow)"/>',
+        f'<circle cx="{lx}" cy="{ly}" r="3.5" fill="{LAV2}" filter="url(#wiredGlow)">'
+        '<animate attributeName="r" values="3.5;5.5;3.5" dur="1.8s" repeatCount="indefinite"/>'
+        '<animate attributeName="opacity" values="1;0.5;1" dur="1.8s" repeatCount="indefinite"/></circle>',
+        text(32, 208, f"TOTAL CONTRIBUTIONS {s['contributions']}", 11, MUTED),
+        text(W - 32, 208, f"synced {s['updated']}", 9, MUTED, "end"),
+        f'<rect x="0.5" y="0" width="{W-1}" height="1" fill="{LAV}" opacity="0.25">'
+        f'<animate attributeName="y" values="-4;{H+4}" dur="7s" repeatCount="indefinite"/></rect>',
+        '</svg>',
+    ]
+    return "\n".join(o)
 
 
 def main():
@@ -279,7 +335,9 @@ def main():
         stats = collect()
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(render(stats))
-    print(f"wrote {OUT}")
+    with open(ACTIVITY_OUT, "w", encoding="utf-8") as f:
+        f.write(render_activity(stats))
+    print(f"wrote {OUT} and {ACTIVITY_OUT}")
 
 
 if __name__ == "__main__":
