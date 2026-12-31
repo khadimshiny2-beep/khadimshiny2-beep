@@ -21,7 +21,7 @@
     <animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="5s" repeatCount="indefinite"/>
     <rect x="10" y="10" width="238.9" height="126" rx="2"
           fill="#12101c" stroke="#8f7fdb" stroke-width="1.5"/>
-    <rect x="10" y="0" width="238.9" height="1" fill="#b9a6ff" opacity="0.25" clip-path="url(#bubbleClip)">
+    <rect x="10" y="0" width="238.9" height="2" fill="#b9a6ff" opacity="0.32" clip-path="url(#bubbleClip)">
       <animate attributeName="y" values="-4;146" dur="6s" repeatCount="indefinite"/>
     </rect>
   </g>

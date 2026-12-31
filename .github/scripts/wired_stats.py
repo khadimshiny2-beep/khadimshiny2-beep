@@ -219,7 +219,8 @@ def render(s):
     tw, gap, ty = 190, 12, 70
     for i, (label, val, sub, color) in enumerate(tiles):
         x = 32 + i * (tw + gap)
-        add(f'<rect x="{x}" y="{ty}" width="{tw}" height="86" rx="8" fill="{PANEL}" stroke="{BORDER}"/>')
+        add(f'<rect x="{x}" y="{ty}" width="{tw}" height="86" rx="8" fill="{PANEL}" stroke="{BORDER}">'
+            f'<animate attributeName="stroke" values="{BORDER};{LAV2};{BORDER}" dur="4.5s" begin="{i*0.9:.1f}s" repeatCount="indefinite"/></rect>')
         add(text(x + 16, ty + 24, label, 10, MUTED))
         add(text(x + 16, ty + 56, val, 30, color, weight="bold"))
         add(text(x + 16, ty + 75, sub, 10, MUTED))
@@ -245,7 +246,8 @@ def render(s):
         add(text(32, y, name, 12))
         add(f'<rect x="{bx}" y="{y-10}" width="{bw}" height="10" rx="5" fill="{TRACK}"/>')
         add(f'<rect x="{bx}" y="{y-10}" width="{w}" height="10" rx="5" fill="{fill}">'
-            f'<animate attributeName="width" from="0" to="{w}" dur="1.1s" begin="{i*0.12:.2f}s" fill="freeze"/></rect>')
+            f'<animate attributeName="width" from="0" to="{w}" dur="1.1s" begin="{i*0.12:.2f}s" fill="freeze"/>'
+            f'<animate attributeName="opacity" values="1;0.7;1" dur="2.8s" begin="{1.1 + i*0.3:.2f}s" repeatCount="indefinite"/></rect>')
         add(text(W - 32, y, f"{pct:.1f}%", 12, MUTED, "end"))
     ly_end = ly + 28 + max(len(s["langs"]) - 1, 0) * 28
 
@@ -265,8 +267,10 @@ def render(s):
 
     H = hy + 7 * 15 + 30
     add(text(W - 32, H - 12, f"synced {s['updated']}", 9, MUTED, "end"))
-    add(f'<rect x="0.5" y="0" width="{W-1}" height="1" fill="{LAV}" opacity="0.25">'
-        f'<animate attributeName="y" values="-4;{H+4}" dur="7s" repeatCount="indefinite"/></rect>')
+    add(f'<rect x="0.5" y="0" width="{W-1}" height="2" fill="{LAV}" opacity="0.35">'
+        f'<animate attributeName="y" values="-4;{H+4}" dur="6s" repeatCount="indefinite"/></rect>')
+    add(f'<rect x="0.5" y="0" width="{W-1}" height="1" fill="{LAV}" opacity="0.18">'
+        f'<animate attributeName="y" values="-4;{H+4}" dur="9.5s" begin="3s" repeatCount="indefinite"/></rect>')
 
     head = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="GitHub stats">',
@@ -293,6 +297,7 @@ def render_activity(s):
            for i, c in enumerate(days)]
     line_pts = " ".join(f"{x},{y}" for x, y in pts)
     area_pts = f"{x0},{bottom} {line_pts} {round(x0 + max(n - 1, 0) * step, 1)},{bottom}"
+    motion = "M" + " L".join(f"{x},{y}" for x, y in pts) if pts else ""
     lx, ly = pts[-1] if pts else (x1, bottom)
     o = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Contribution graph">',
@@ -312,15 +317,22 @@ def render_activity(s):
         f'<rect x="326" y="29" width="8" height="14" fill="{LAV2}">'
         '<animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/></rect>',
         f'<line x1="{x0}" y1="{bottom}" x2="{x1}" y2="{bottom}" stroke="{BORDER}"/>',
-        f'<polygon points="{area_pts}" fill="url(#wiredArea)"/>',
-        f'<polyline points="{line_pts}" fill="none" stroke="{LAV}" stroke-width="1.5" stroke-linejoin="round" filter="url(#wiredGlow)"/>',
+        f'<polygon points="{area_pts}" fill="url(#wiredArea)">'
+        '<animate attributeName="opacity" from="0" to="1" dur="2.8s" fill="freeze"/></polygon>',
+        f'<polyline points="{line_pts}" fill="none" stroke="{LAV}" stroke-width="1.5" stroke-linejoin="round" filter="url(#wiredGlow)" pathLength="1000" stroke-dasharray="1000">'
+        '<animate attributeName="stroke-dashoffset" from="1000" to="0" dur="2.8s" fill="freeze"/></polyline>',
+        f'<circle r="2.8" fill="{TEXT}" filter="url(#wiredGlow)">'
+        f'<animateMotion dur="10s" repeatCount="indefinite" path="{motion}"/>'
+        '<animate attributeName="opacity" values="1;0.35;1" dur="1.4s" repeatCount="indefinite"/></circle>',
         f'<circle cx="{lx}" cy="{ly}" r="3.5" fill="{LAV2}" filter="url(#wiredGlow)">'
         '<animate attributeName="r" values="3.5;5.5;3.5" dur="1.8s" repeatCount="indefinite"/>'
         '<animate attributeName="opacity" values="1;0.5;1" dur="1.8s" repeatCount="indefinite"/></circle>',
         text(32, 208, f"TOTAL CONTRIBUTIONS {s['contributions']}", 11, MUTED),
         text(W - 32, 208, f"synced {s['updated']}", 9, MUTED, "end"),
-        f'<rect x="0.5" y="0" width="{W-1}" height="1" fill="{LAV}" opacity="0.25">'
-        f'<animate attributeName="y" values="-4;{H+4}" dur="7s" repeatCount="indefinite"/></rect>',
+        f'<rect x="0.5" y="0" width="{W-1}" height="2" fill="{LAV}" opacity="0.35">'
+        f'<animate attributeName="y" values="-4;{H+4}" dur="6s" repeatCount="indefinite"/></rect>',
+        f'<rect x="0.5" y="0" width="{W-1}" height="1" fill="{LAV}" opacity="0.18">'
+        f'<animate attributeName="y" values="-4;{H+4}" dur="9.5s" begin="3s" repeatCount="indefinite"/></rect>',
         '</svg>',
     ]
     return "\n".join(o)
