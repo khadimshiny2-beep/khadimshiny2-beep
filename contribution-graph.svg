@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="225" viewBox="0 0 860 225" role="img" aria-label="Contribution graph">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="225" viewBox="0 0 860 225" role="img" aria-label="Pulse of The Wired">
 <defs>
 <linearGradient id="wiredArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a08cff" stop-opacity="0.45"/><stop offset="100%" stop-color="#a08cff" stop-opacity="0"/></linearGradient>
 <filter id="wiredGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <rect x="0.5" y="0.5" width="859" height="224" rx="10" fill="#12101c" stroke="#2a2440"><animate attributeName="stroke" values="#2a2440;#a08cff;#2a2440" dur="5s" repeatCount="indefinite"/></rect>
-<text x="32" y="40" font-family="'Fira Code','JetBrains Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="14" fill="#b9a6ff" text-anchor="start" font-weight="bold">CONTRIBUTION GRAPH<animate attributeName="opacity" values="1;0.55;1" dur="4s" repeatCount="indefinite"/></text>
+<text x="32" y="40" font-family="'Fira Code','JetBrains Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="14" fill="#b9a6ff" text-anchor="start" font-weight="bold">PULSE OF THE WIRED<animate attributeName="opacity" values="1;0.55;1" dur="4s" repeatCount="indefinite"/></text>
 <text x="200" y="40" font-family="'Fira Code','JetBrains Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="12" fill="#7c6fae" text-anchor="start" font-weight="normal" >// last 12 months</text>
 <rect x="326" y="29" width="8" height="14" fill="#a08cff"><animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/></rect>
 <line x1="32" y1="182" x2="828" y2="182" stroke="#2a2440"/>
